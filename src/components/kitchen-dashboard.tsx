@@ -11,7 +11,7 @@ function getApiUrl() {
   if (typeof window !== "undefined" && (window.location.hostname === "localhost" || window.location.hostname === "127.0.0.1")) {
     return "http://localhost:3000/api/orders";
   }
-  return "https://zoom-ar.vercel.app/api/orders";
+  return "https://ar-taj.vercel.app/api/orders";
 }
 
 const API_URL = getApiUrl();
@@ -501,6 +501,14 @@ function mergeLocalOrders(existing: RestaurantOrder[], incoming: RestaurantOrder
         </div>
 
         <div className="kitchen-header__controls">
+          <a
+            className="kitchen-btn"
+            href="https://ar-taj.vercel.app"
+            rel="noreferrer"
+            target="_blank"
+          >
+            ↗ View Menu
+          </a>
           <button
             className="kitchen-btn kitchen-btn--export"
             onClick={() => setShowExportModal(true)}

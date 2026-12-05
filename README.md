@@ -27,11 +27,16 @@ Standalone, real-time Mobile Kitchen Display web application for restaurant kitc
 
 | Variable | Description | Default |
 |---|---|---|
-| `NEXT_PUBLIC_MENU_API_URL` | Cross-Origin API endpoint for main menu backend | `https://zoom-ar.vercel.app/api/orders` |
+| `NEXT_PUBLIC_MENU_API_URL` | Cross-Origin API endpoint for main menu backend | `https://ar-taj.vercel.app/api/orders` |
 
 ## Production Deployment
 
 You can deploy this `kitchen_app` directory separately to Vercel, Cloudflare Pages, Netlify, or any Node.js host:
+
+For this deployment, set `NEXT_PUBLIC_MENU_API_URL` to
+`https://ar-taj.vercel.app/api/orders`. The main menu's API must allow this app's origin,
+`https://ar-taj-kitchen.vercel.app`, and the main Vercel project needs shared persistent order
+storage configured for reliable cross-instance updates.
 
 ```bash
 npm run build
