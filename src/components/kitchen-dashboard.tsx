@@ -187,7 +187,7 @@ function mergeLocalOrders(existing: RestaurantOrder[], incoming: RestaurantOrder
 
       const updatedBackup = mergeLocalOrders(localBackup, fetchedOrders);
       if (typeof window !== "undefined") {
-        localStorage.setItem("zoom_ar_kitchen_orders_backup", JSON.stringify(updatedBackup));
+        localStorage.setItem("taj_ar_kitchen_orders_backup", JSON.stringify(updatedBackup));
       }
 
       if (
@@ -203,7 +203,7 @@ function mergeLocalOrders(existing: RestaurantOrder[], incoming: RestaurantOrder
     } catch {
       if (typeof window !== "undefined") {
         try {
-          const raw = localStorage.getItem("zoom_ar_kitchen_orders_backup");
+          const raw = localStorage.getItem("taj_ar_kitchen_orders_backup");
           if (raw) {
             const backup = JSON.parse(raw);
             if (Array.isArray(backup) && backup.length > 0) {
@@ -247,7 +247,7 @@ function mergeLocalOrders(existing: RestaurantOrder[], incoming: RestaurantOrder
         setOrders((prev) => {
           const updated = prev.map((ord) => (ord.orderId === orderId ? { ...ord, status: nextStatus } : ord));
           if (typeof window !== "undefined") {
-            localStorage.setItem("zoom_ar_kitchen_orders_backup", JSON.stringify(updated));
+            localStorage.setItem("taj_ar_kitchen_orders_backup", JSON.stringify(updated));
           }
           return updated;
         });
@@ -274,7 +274,7 @@ function mergeLocalOrders(existing: RestaurantOrder[], incoming: RestaurantOrder
       const url = window.URL.createObjectURL(blob);
       const link = document.createElement("a");
       link.href = url;
-      link.download = `zoom_ar_orders_${exportRange}_${Date.now()}.${format}`;
+      link.download = `taj_ar_orders_${exportRange}_${Date.now()}.${format}`;
       document.body.appendChild(link);
       link.click();
       link.remove();
